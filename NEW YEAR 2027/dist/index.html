@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#08090b" />
+    <meta name="description" content="Supernova — New Year 2027" />
+    <title>SUPERNOVA — NEW YEAR 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Manrope:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene-canvas" aria-label="مشهد شجرة Supernova ثلاثية الأبعاد"></canvas>
+
+
+    <main id="experience">
+      <section class="scene scene-loading is-active" id="loading" aria-label="تحميل التجربة">
+        <div class="loading-brand">
+          <div class="brand-mark">SUPERNOVA</div>
+          <p>NEW YEAR 2027</p>
+          <div class="loading-line"><span></span></div>
+        </div>
+      </section>
+
+      <section class="scene scene-intro" id="intro" aria-label="المقدمة">
+        <button class="skip-button" id="skip-intro" type="button">تخطي المقدمة</button>
+        <div class="intro-copy">
+          <p class="brand-kicker">SUPERNOVA</p>
+          <h1>مستعد تنور بداية السنة الجديدة؟</h1>
+          <p>كل اسم حكاية.. وكل حكاية بتنور الشجرة</p>
+          <button class="gold-button" id="enter-experience" type="button">ابدأ التجربة</button>
+        </div>
+      </section>
+
+      <section class="scene scene-tree" id="tree" aria-label="شجرة Supernova">
+        <header class="site-header">
+          <button class="music-control" id="sound-toggle" type="button" aria-label="تشغيل الموسيقى">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13M9 9l10-2M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm10-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>
+            <span id="sound-label">الموسيقى مكتومة</span>
+          </button>
+          <div class="brand-lockup">
+            <strong>SUPERNOVA</strong>
+            <span>NEW YEAR 2027</span>
+          </div>
+          <button class="privacy-button" id="privacy-open" type="button" aria-label="فتح الخصوصية">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-11v6m0-10v2"/></svg>
+            <span>الخصوصية</span>
+          </button>
+        </header>
+
+        <div class="cinematic-frame">
+          <div class="tree-stage" id="tree-stage">
+            <div class="tree-fallback" id="tree-fallback" hidden>
+              <div class="fallback-ring"></div>
+              <p>سيتم تشغيل المشهد ثلاثي الأبعاد قريباً</p>
+            </div>
+          </div>
+
+          <article class="participation-panel">
+            <div class="event-status"><span></span> جزء من حكاية السنة الجديدة</div>
+            <h1>كل اسم حكاية.<br />وكل حكاية بتنور الشجرة.</h1>
+            <p class="subtitle">شارك اسمك ورسالتك ودفعتك، وخليك جزء من Supernova 2027. اسمك ورسالتك هيفضلوا ظاهرين للزوار.</p>
+
+            <form id="participant-form" novalidate>
+              <div class="field">
+                <label for="participant-name">اسمك</label>
+                <input id="participant-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="اكتب اسمك" />
+                <span class="field-error" id="name-error" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="participant-message">رسالتك</label>
+                <textarea id="participant-message" name="message" maxlength="180" rows="3" placeholder="اكتب رسالة قصيرة"></textarea>
+                <span class="field-error" id="message-error" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="participant-batch">دفعتك</label>
+                <select id="participant-batch" name="batch">
+                  <option value="">اختار دفعتك</option>
+                  <option value="batch_1">الدفعة الأولى</option>
+                  <option value="batch_2">الدفعة الثانية</option>
+                </select>
+                <span class="field-error" id="batch-error" aria-live="polite"></span>
+              </div>
+
+              <button class="gold-button submit-button" id="submit-button" type="submit">
+                <span>نور الشجرة</span>
+              </button>
+            </form>
+
+            <div class="success-state" id="success-state" hidden>
+              <span class="success-kicker">اسمك نور الشجرة</span>
+              <h2 id="success-name"></h2>
+              <p id="success-batch"></p>
+              <button class="text-button" id="share-button" type="button">شارك التجربة</button>
+              <button class="text-button" id="view-ornament-success" type="button">شوف زينتك</button>
+            </div>
+
+            <div class="camera-actions" aria-label="تحكم الكاميرا">
+              <button class="camera-button" id="reset-camera" type="button">ارجع للمشهد الرئيسي</button>
+              <button class="camera-button" id="find-ornament" type="button">شوف زينتك</button>
+              <button class="camera-button" id="explore-toggle" type="button" aria-expanded="false" aria-controls="participant-explorer">استكشف الشجرة</button>
+            </div>
+
+            <aside class="participant-explorer" id="participant-explorer" hidden>
+              <label for="participant-search">دور على اسم طالب</label>
+              <input id="participant-search" type="search" autocomplete="off" />
+              <div id="participant-results" aria-live="polite"></div>
+            </aside>
+
+            <div class="countdown" aria-label="العد التنازلي">
+              <div><strong id="count-days">000</strong><span>يوم</span></div>
+              <div><strong id="count-hours">00</strong><span>ساعة</span></div>
+              <div><strong id="count-minutes">00</strong><span>دقيقة</span></div>
+              <div><strong id="count-seconds">00</strong><span>ثانية</span></div>
+            </div>
+
+          </article>
+        </div>
+
+        <footer class="site-footer">
+          <span>Developed by Keroles Amir</span>
+          <span>Powered by Supernova</span>
+        </footer>
+      </section>
+
+      <section class="scene scene-reveal" id="reveal" aria-label="إعلان النجم">
+        <div class="reveal-content">
+          <p class="reveal-prelude" id="reveal-prelude">سنة جديدة.. وحكاية جديدة.</p>
+          <h1 id="reveal-question">مين هيكون نجم Supernova؟</h1>
+          <div class="name-reel" id="name-reel" aria-hidden="true"></div>
+          <div class="official-result" id="official-result" hidden>
+            <p>نجم Supernova للسنة الجديدة</p>
+            <h2 id="winner-name"></h2>
+            <span id="winner-batch"></span>
+          </div>
+          <div class="final-actions" id="final-actions" hidden>
+            <button class="gold-button" id="winner-share" type="button">مشاركة النتيجة</button>
+            <button class="text-button" id="replay-reveal" type="button">إعادة مشاهدة الأنيميشن</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="privacy-dialog">
+      <div class="privacy-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.8 2.9 8.4 7 10 4.1-1.6 7-5.2 7-10V6l-7-3Zm-3 9 2 2 4-5"/></svg>
+      </div>
+      <button class="dialog-close" id="privacy-close" type="button" aria-label="إغلاق">×</button>
+      <h2>خصوصيتك مهمة</h2>
+      <p>شارك اسمك ودفعتك واستمتع بتجربتك على شجرة Supernova.</p>
+      <p>بيانات مشاركتك في النسخة الحالية محفوظة على جهازك فقط.</p>
+      <button class="gold-button" id="privacy-confirm" type="button">فهمت</button>
+    </dialog>
+
+    <noscript><div class="noscript">التجربة تحتاج JavaScript تعمل بشكل كامل.</div></noscript>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
